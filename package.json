@@ -1,0 +1,18 @@
+{
+  "name": "note-summarizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Note Summarizer with AI capabilities",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "install-all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "build": "npm run build --prefix frontend",
+    "start": "NODE_ENV=production npm run start --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

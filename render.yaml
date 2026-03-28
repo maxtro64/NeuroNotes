@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: note-summarizer
+    runtime: node
+    buildCommand: npm run install-all && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # Set this in Render Dashboard
+      - key: JWT_SECRET
+        generateValue: true # Generates a random secure secret
+      - key: API_KEY
+        sync: false # Set your Gemini API key in Render Dashboard
+      - key: FRONTEND_URL
+        sync: false # Set as your Render URL after deployment
+      - key: PORT
+        value: 10000
