@@ -5,8 +5,6 @@ import mongoose from 'mongoose';
 const connect = async () => {
   try {
     const conn = await mongoose.connect(process.env.MONGODB_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
       serverSelectionTimeoutMS: 30000, // 30 seconds timeout
       socketTimeoutMS: 45000, // Close sockets after 45 seconds of inactivity
       tls: true,

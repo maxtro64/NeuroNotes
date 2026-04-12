@@ -33,13 +33,13 @@ export const generateSummary = async (text, options = {}) => {
     } = options;
 
     const model = genAI.getGenerativeModel({
-      model: "gemini-2.5-flash",
+      model: "gemini-1.5-flash",
       generationConfig,
       safetySettings
     });
 
     // 📚 Build the base prompt
-    let prompt = `You're a smart, friendly study assistant helping a student understand anything they want and can talk to you like they are talking to their freind `;
+    let prompt = `You're a smart, friendly study assistant helping a student understand anything they want and can talk to you like they are talking to their friend `;
 
     if (complexity.toLowerCase() === 'detailed') {
       prompt += `Give a detailed explanation with key points, real-world examples, and clarity. `;

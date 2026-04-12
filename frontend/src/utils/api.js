@@ -1,6 +1,6 @@
 // src/services/api.js
 
-const API_BASE_URL = '/api/notes';
+const API_BASE_URL = '/api';
 
 // Helper function to handle API requests
 const fetchApi = async (endpoint, method, body = null, token = null) => {
@@ -35,27 +35,27 @@ const fetchApi = async (endpoint, method, body = null, token = null) => {
 export const notesService = {
   // Summarize text
   summarize: async (text, complexity, token) => {
-    return fetchApi('/summarize', 'POST', { text, complexity }, token);
+    return fetchApi('/notes/summarize', 'POST', { text, complexity }, token);
   },
 
   // Get all notes for authenticated user
   getAllNotes: async (token) => {
-    return fetchApi('', 'GET', null, token);
+    return fetchApi('/notes', 'GET', null, token);
   },
 
   // Get single note by ID
   getNoteById: async (id, token) => {
-    return fetchApi(`/${id}`, 'GET', null, token);
+    return fetchApi(`/notes/${id}`, 'GET', null, token);
   },
 
   // Update a note
   updateNote: async (id, updates, token) => {
-    return fetchApi(`/${id}`, 'PUT', updates, token);
+    return fetchApi(`/notes/${id}`, 'PUT', updates, token);
   },
 
   // Delete a note
   deleteNote: async (id, token) => {
-    return fetchApi(`/${id}`, 'DELETE', null, token);
+    return fetchApi(`/notes/${id}`, 'DELETE', null, token);
   },
 };
 
